@@ -1,0 +1,5 @@
+*.o
+Destination
+Federation
+Makefile
+main.cpp
