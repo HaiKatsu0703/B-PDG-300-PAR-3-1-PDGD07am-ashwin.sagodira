@@ -38,6 +38,15 @@ namespace Federation {
                 void checkCore();
                 ~Ship();
         };
+        class Captain {
+            private:
+                std::string _name;
+                int _age;
+            public: 
+                std::string getName();
+                int getAge();
+                void setAge(int age);
+        };
     }
 }
 
