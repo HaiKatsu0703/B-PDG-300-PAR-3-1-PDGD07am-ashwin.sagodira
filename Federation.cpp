@@ -66,7 +66,7 @@ void Federation::Ship::checkCore()
 void Federation::Starfleet::Ship::promote (Captain *captain)
 {
     this->cap = captain;
-    std::cout << this->cap->getName() << ": I'm glad to be the captain of the USS " << this->_name << "\n";
+    std::cout << this->cap->getName() << ": I'm glad to be the captain of the USS " << this->_name << ".\n";
 }
 
 void Federation::Starfleet::Captain::setAge(int age)
