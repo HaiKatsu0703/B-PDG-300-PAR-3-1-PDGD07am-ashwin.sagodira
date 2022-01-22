@@ -9,6 +9,7 @@
 #include <string>
 #include "Federation.hpp"
 #include "WarpSystem.hpp"
+#include "Borg.hpp"
 
 Federation::Starfleet::Ship::~Ship() {}
 Federation::Ship::~Ship() {}
@@ -61,3 +62,39 @@ void Federation::Ship::checkCore()
     else
         std::cout << this->_name << ": The core is unstable at the time.\n";
 }
+
+void Federation::Starfleet::Ship::promote (Captain *captain)
+{
+    this->cap = captain;
+    std::cout << this->cap->getName() << ": I'm glad to be the captain of the USS " << this->_name << "\n";
+}
+
+void Federation::Starfleet::Captain::setAge(int age)
+{
+    _age = age;
+}
+
+std::string Federation::Starfleet::Captain::getName()
+{
+    return this->_name;
+}
+
+int Federation::Starfleet::Captain::getAge()
+{
+    return this->_age;
+}
+
+Federation::Starfleet::Captain::Captain(std::string name)
+{
+    this->_name = name;
+}
+
+Federation::Starfleet::Captain::~Captain() {};
+
+Federation::Starfleet::Ensign::Ensign(std::string name)
+{
+    this->_name = name;
+    std::cout << "Ensign " << this->_name << ", awaiting orders.\n";
+}
+
+Federation::Starfleet::Ensign::~Ensign() {};

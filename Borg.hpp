@@ -10,6 +10,8 @@
 
 #include <string>
 
+#include "WarpSystem.hpp"
+
 namespace Borg {
     class Ship {
         private:

@@ -8,7 +8,6 @@
 #include <iostream>
 #include <cstring>
 #include <string>
-#include "Federation.hpp"
 #include "WarpSystem.hpp"
 
 WarpSystem::Core::Core(WarpSystem::QuantumReactor *_coreReactor)

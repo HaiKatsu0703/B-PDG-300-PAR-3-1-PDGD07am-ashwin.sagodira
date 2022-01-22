@@ -10,6 +10,7 @@
 
 #include "Federation.hpp"
 #include "WarpSystem.hpp"
+#include "Borg.hpp"
 
 namespace Federation {
     class Ship {
@@ -26,26 +27,38 @@ namespace Federation {
             ~Ship();
     };
     namespace Starfleet {
-        class Ship {
-            int _length;
-            int _width;
-            std::string _name;
-            WarpSystem::Core *core;
-            short _maxWarp;
+        class Ensign {
+            private:
+                std::string _name;
             public:
-                Ship (int length, int width, std::string name, short maxWarp);
-                void setupCore(WarpSystem::Core *core);
-                void checkCore();
-                ~Ship();
+                Ensign(std::string name);
+                ~Ensign();
+
         };
         class Captain {
             private:
                 std::string _name;
                 int _age;
-            public: 
+            public:
+                Captain(std::string name);
+                ~Captain();
                 std::string getName();
                 int getAge();
                 void setAge(int age);
+        };
+        class Ship {
+            int _length;
+            int _width;
+            std::string _name;
+            WarpSystem::Core *core;
+            Captain *cap;
+            short _maxWarp;
+            public:
+                Ship (int length, int width, std::string name, short maxWarp);
+                void setupCore(WarpSystem::Core *core);
+                void checkCore();
+                void promote (Captain *captain);
+                ~Ship();
         };
     }
 }
